@@ -26,6 +26,12 @@
   .src a { color: var(--accent); }
   .lic { font-size: 12px; color: var(--sub); border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
   footer { color: var(--sub); font-size: 12px; padding-top: 8px; padding-bottom: 40px; }
+  nav#tabs { max-width: 1040px; margin: 18px auto 0; padding: 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav#tabs a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 13.5px; background: var(--card); }
+  nav#tabs a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  article { position: relative; }
+  article::before { content: attr(data-n); position: absolute; top: 8px; left: 8px; z-index: 1; min-width: 28px; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.62); color: #fff; font: 600 13px/1.5 system-ui, sans-serif; text-align: center; }
+  .empty { grid-column: 1 / -1; color: var(--sub); padding: 24px 0; }
 </style>
 </head>
 <body>
@@ -33,8 +39,9 @@
   <h1>skuggsjá</h1>
   <p>見かけた UI を、勉強のために再現した物の動画です（ソースは置いていません）。すべて非公式の再現で、元の作者・会社とは関係ありません。skuggsjá は古ノルド語の「鏡」。</p>
 </header>
+<nav id="tabs"><a href="#all">すべて</a><a href="#fav">お気に入り</a><a href="#own">オリジナル</a></nav>
 <main>
-  <article>
+  <article data-n="1">
     <video src="v/sharks.mp4" poster="v/sharks.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>ASCII のサメが泳ぐ入力画面</h2>
@@ -43,7 +50,7 @@
       <p class="lic">形の素材：シュモクザメ＝Hugh M. Smith「Hammer-headed Shark, <i>Sphyrna zygaena</i>」FMIB 51331（<a href="https://commons.wikimedia.org/wiki/File:FMIB_51331_Hammer-Headed_Shark_Sphyrna_zygaena_Dorsal_and_dorso-lateral_views.jpeg">Wikimedia Commons</a>・Public domain）／トラフザメ＝Jean-Lou Justine「<a href="https://commons.wikimedia.org/wiki/File:Stegostoma_fasciatum_JNC1529_WB.png">Stegostoma fasciatum JNC1529 WB</a>」（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）から輪郭を取った。この動画は CC BY-SA 3.0 で公開します。ネコザメ・ジンベイザメ・マンタの形は比率から描いたもの。</p>
     </div>
   </article>
-  <article>
+  <article data-n="2">
     <video src="v/pixel-aquarium.mp4" poster="v/pixel-aquarium.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>ピクセルの水族館</h2>
@@ -52,7 +59,7 @@
       <p class="lic">魚の形と動きは上のサメと同じ仕組み（CC BY-SA 3.0 の素材を含む）。この動画は CC BY-SA 3.0 で公開します。</p>
     </div>
   </article>
-  <article>
+  <article data-n="3">
     <video src="v/fluid-blob.mp4" poster="v/fluid-blob.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>流体の塊</h2>
@@ -61,7 +68,7 @@
       <p class="lic">乱数は Dave Hoskins「Hash without Sine」の考え方を使った。</p>
     </div>
   </article>
-  <article>
+  <article data-n="4">
     <video src="v/gradient-cards.mp4" poster="v/gradient-cards.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>グラデーションのカード</h2>
@@ -69,7 +76,7 @@
       <p class="src">元：<a href="https://x.com/kombaiselects/status/2113133247299457354">Kombai Selects の投稿</a>（Gradient cards by @basit_designs）</p>
     </div>
   </article>
-  <article>
+  <article data-n="5">
     <video src="v/liquid-logo.mp4" poster="v/liquid-logo.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>液面で揺れるロゴ</h2>
@@ -78,7 +85,7 @@
       <p class="lic">Apple のロゴは使っていません。Apple・Apple Music とは関係ありません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="6">
     <video src="v/flowers.mp4" poster="v/flowers.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>ASCII の花が生える</h2>
@@ -87,7 +94,7 @@
       <p class="lic">非公式の再現です。元のサイトのコード・音楽は使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="7">
     <img src="v/ajisai-halftone.jpg" alt="額紫陽花を同心円の網点で描いた画像" loading="lazy">
     <div class="b">
       <h2>額紫陽花の網点（同心円）</h2>
@@ -96,7 +103,7 @@
       <p class="lic">技法を参考にした非公式の作例です。元の画像は使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="8">
     <video src="v/koi-ripple.mp4" poster="v/koi-ripple.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>波紋と餌の池</h2>
@@ -105,7 +112,7 @@
       <p class="lic">非公式の再現です。元のサイトのコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="9">
     <video src="v/agent-status.mp4" poster="v/agent-status.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>エージェントの作業状態</h2>
@@ -114,7 +121,7 @@
       <p class="lic">非公式の再現です。元のデザインのファイルは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="10">
     <video src="v/sticky-drawer.mp4" poster="v/sticky-drawer.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:4/5;object-fit:contain"></video>
     <div class="b">
       <h2>指にくっつくドロワー</h2>
@@ -123,7 +130,7 @@
       <p class="lic">非公式の再現です。元のコード・画像・文は使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="11">
     <video src="v/senko-hanabi.mp4" poster="v/senko-hanabi.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>線香花火</h2>
@@ -132,7 +139,7 @@
       <p class="lic">非公式の再現です。元のコードは読んでおらず、使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="12">
     <video src="v/flames.mp4" poster="v/flames.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:1/1;object-fit:contain"></video>
     <div class="b">
       <h2>炎（文字と LED）</h2>
@@ -141,7 +148,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="13">
     <video src="v/jellyfish.mp4" poster="v/jellyfish.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:1/1;object-fit:contain"></video>
     <div class="b">
       <h2>網点のクラゲ</h2>
@@ -150,7 +157,7 @@
       <p class="lic">非公式の再現です。ロゴと会社名は入れていません。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="14">
     <video src="v/rain-ripple.mp4" poster="v/rain-ripple.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:1/1;object-fit:contain"></video>
     <div class="b">
       <h2>雨の波紋</h2>
@@ -159,7 +166,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="15">
     <video src="v/lamp-arches.mp4" poster="v/lamp-arches.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>照明のアーチ</h2>
@@ -168,7 +175,7 @@
       <p class="lic">非公式の再現です。ブランド名・文言・絵は作り直し、元の画像と文は使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="16">
     <video src="v/folder-cards.mp4" poster="v/folder-cards.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>すりガラスのフォルダ</h2>
@@ -177,7 +184,7 @@
       <p class="lic">非公式の再現です。写真は描き直し、元の画像と文は使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="17">
     <video src="v/halftone-hero.mp4" poster="v/halftone-hero.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>流れる網点のヒーロー</h2>
@@ -186,7 +193,7 @@
       <p class="lic">非公式の再現です。ロゴと社名は入れていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="18">
     <video src="v/sequin.mp4" poster="v/sequin.jpg" muted loop playsinline autoplay preload="metadata"></video>
     <div class="b">
       <h2>なでると裏返るスパンコール</h2>
@@ -195,7 +202,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="19">
     <video src="v/gradient-bloom.mp4" poster="v/gradient-bloom.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:4/5;object-fit:contain"></video>
     <div class="b">
       <h2>流れる色の花</h2>
@@ -204,7 +211,7 @@
       <p class="lic">非公式の再現です。元の映像・データは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="20">
     <video src="v/arc-carousel.mp4" poster="v/arc-carousel.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:540/960;object-fit:contain"></video>
     <div class="b">
       <h2>弧のカルーセル</h2>
@@ -213,7 +220,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="21">
     <video src="v/arc-clock.mp4" poster="v/arc-clock.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>三つの輪の時計</h2>
@@ -222,7 +229,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="22">
     <video src="v/ascii-signup.mp4" poster="v/ascii-signup.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/540;object-fit:contain"></video>
     <div class="b">
       <h2>文字の蝶のログイン</h2>
@@ -231,7 +238,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="23">
     <video src="v/ascii-sky.mp4" poster="v/ascii-sky.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/374;object-fit:contain"></video>
     <div class="b">
       <h2>升目と文字の空が流れるサイト</h2>
@@ -240,7 +247,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="24">
     <video src="v/bait-ball.mp4" poster="v/bait-ball.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/540;object-fit:contain"></video>
     <div class="b">
       <h2>銀の群れ（ベイトボール）</h2>
@@ -249,7 +256,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="25">
     <video src="v/bean-pouch.mp4" poster="v/bean-pouch.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:540/720;object-fit:contain"></video>
     <div class="b">
       <h2>回る豆の袋</h2>
@@ -258,7 +265,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="26">
     <video src="v/blob-reveal.mp4" poster="v/blob-reveal.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/672;object-fit:contain"></video>
     <div class="b">
       <h2>にじむ切り替え</h2>
@@ -267,7 +274,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="27">
     <video src="v/blossom-dots.mp4" poster="v/blossom-dots.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/360;object-fit:contain"></video>
     <div class="b">
       <h2>点と記号の百合</h2>
@@ -276,7 +283,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="28">
     <video src="v/burger-build.mp4" poster="v/burger-build.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/720;object-fit:contain"></video>
     <div class="b">
       <h2>重ねて分ける</h2>
@@ -285,7 +292,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="29">
     <video src="v/card-stack.mp4" poster="v/card-stack.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/670;object-fit:contain"></video>
     <div class="b">
       <h2>札の束</h2>
@@ -294,7 +301,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="30">
     <video src="v/card-swap.mp4" poster="v/card-swap.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:706/658;object-fit:contain"></video>
     <div class="b">
       <h2>入れ替わるカードの束</h2>
@@ -303,7 +310,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="31">
     <video src="v/char-stagger.mp4" poster="v/char-stagger.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>一字ずつの登場</h2>
@@ -312,7 +319,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="32">
     <video src="v/chladni.mp4" poster="v/chladni.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>クラドニ図形</h2>
@@ -321,7 +328,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="33">
     <video src="v/chrome-sticker.mp4" poster="v/chrome-sticker.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>桃色のクロームのシール</h2>
@@ -330,7 +337,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="34">
     <video src="v/chrome-studio.mp4" poster="v/chrome-studio.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>撮影台の金属</h2>
@@ -339,7 +346,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="35">
     <video src="v/curl-cloud.mp4" poster="v/curl-cloud.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>渦の雲</h2>
@@ -348,7 +355,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="36">
     <video src="v/curved-folio.mp4" poster="v/curved-folio.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/726;object-fit:contain"></video>
     <div class="b">
       <h2>太鼓に巻いたポートフォリオ</h2>
@@ -357,7 +364,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="37">
     <video src="v/dither-aquarium.mp4" poster="v/dither-aquarium.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/808;object-fit:contain"></video>
     <div class="b">
       <h2>点で泳ぐ札</h2>
@@ -366,7 +373,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="38">
     <video src="v/dot-loaders.mp4" poster="v/dot-loaders.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>点の格子のロード表示6種</h2>
@@ -375,7 +382,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="39">
     <video src="v/dot-orbs.mp4" poster="v/dot-orbs.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/542;object-fit:contain"></video>
     <div class="b">
       <h2>考え中の点の球</h2>
@@ -384,7 +391,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="40">
     <video src="v/dot-voice.mp4" poster="v/dot-voice.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:390/844;object-fit:contain"></video>
     <div class="b">
       <h2>点の格子の音声アシスタント</h2>
@@ -393,7 +400,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="41">
     <video src="v/dusk-city.mp4" poster="v/dusk-city.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>夕方の箱の街</h2>
@@ -402,7 +409,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="42">
     <video src="v/edge-stretch.mp4" poster="v/edge-stretch.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/576;object-fit:contain"></video>
     <div class="b">
       <h2>端で伸びるカードの流れ</h2>
@@ -411,7 +418,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="43">
     <video src="v/endless-panels.mp4" poster="v/endless-panels.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/416;object-fit:contain"></video>
     <div class="b">
       <h2>奥へ続く UI の板</h2>
@@ -420,7 +427,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="44">
     <video src="v/fabric-map.mp4" poster="v/fabric-map.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/608;object-fit:contain"></video>
     <div class="b">
       <h2>布のように開く紙の地図</h2>
@@ -429,7 +436,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="45">
     <video src="v/ferrofluid.mp4" poster="v/ferrofluid.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/540;object-fit:contain"></video>
     <div class="b">
       <h2>真鍮の皿の磁性流体</h2>
@@ -438,7 +445,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="46">
     <video src="v/flow-shapes.mp4" poster="v/flow-shapes.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>渦から戻る形</h2>
@@ -447,7 +454,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="47">
     <video src="v/fold-cards.mp4" poster="v/fold-cards.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/576;object-fit:contain"></video>
     <div class="b">
       <h2>端で折れる数字のカード</h2>
@@ -456,7 +463,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="48">
     <video src="v/fx-sticker.mp4" poster="v/fx-sticker.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>効果を選べるシール</h2>
@@ -465,7 +472,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="49">
     <video src="v/glass-carousel.mp4" poster="v/glass-carousel.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/540;object-fit:contain"></video>
     <div class="b">
       <h2>ガラスの縁のカルーセル</h2>
@@ -474,7 +481,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="50">
     <video src="v/glass-menu.mp4" poster="v/glass-menu.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>すりガラスの「作る」メニュー</h2>
@@ -483,7 +490,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="51">
     <video src="v/glass-wallet.mp4" poster="v/glass-wallet.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>すりガラスの家計の画面</h2>
@@ -492,7 +499,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="52">
     <video src="v/glow-button.mp4" poster="v/glow-button.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>虹の光が縁を回るボタン</h2>
@@ -501,7 +508,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="53">
     <video src="v/glyph-cube.mp4" poster="v/glyph-cube.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/798;object-fit:contain"></video>
     <div class="b">
       <h2>文字にほどける立方体</h2>
@@ -510,7 +517,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="54">
     <video src="v/glyph-posters.mp4" poster="v/glyph-posters.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/346;object-fit:contain"></video>
     <div class="b">
       <h2>記号で組み上がるポスター</h2>
@@ -519,7 +526,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="55">
     <video src="v/glyph-tulip.mp4" poster="v/glyph-tulip.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:540/676;object-fit:contain"></video>
     <div class="b">
       <h2>字の升目の虹色のチューリップ</h2>
@@ -528,7 +535,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="56">
     <video src="v/glyph-weather.mp4" poster="v/glyph-weather.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/592;object-fit:contain"></video>
     <div class="b">
       <h2>記号の天気図</h2>
@@ -537,7 +544,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="57">
     <video src="v/grid-press.mp4" poster="v/grid-press.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>組み替わるポスター</h2>
@@ -546,7 +553,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="58">
     <video src="v/grid-timeline.mp4" poster="v/grid-timeline.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>六段のタイムライン</h2>
@@ -555,7 +562,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="59">
     <video src="v/health-stack.mp4" poster="v/health-stack.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/540;object-fit:contain"></video>
     <div class="b">
       <h2>縦に回る健康のカード</h2>
@@ -564,7 +571,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="60">
     <video src="v/honey-rope.mp4" poster="v/honey-rope.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/540;object-fit:contain"></video>
     <div class="b">
       <h2>蜂蜜の縄</h2>
@@ -573,7 +580,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="61">
     <video src="v/honu-landing.mp4" poster="v/honu-landing.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/676;object-fit:contain"></video>
     <div class="b">
       <h2>文字の海の入口</h2>
@@ -582,7 +589,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="62">
     <video src="v/ik-spider.mp4" poster="v/ik-spider.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>式だけの蜘蛛</h2>
@@ -591,7 +598,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="63">
     <video src="v/ink-burst.mp4" poster="v/ink-burst.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/902;object-fit:contain"></video>
     <div class="b">
       <h2>染みとずれの光線（点描の円が弾ける3枚の札）</h2>
@@ -600,7 +607,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="64">
     <video src="v/ink-contour.mp4" poster="v/ink-contour.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>墨の等高線</h2>
@@ -609,7 +616,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="65">
     <video src="v/ink-door.mp4" poster="v/ink-door.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/900;object-fit:contain"></video>
     <div class="b">
       <h2>墨線のドア</h2>
@@ -618,7 +625,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="66">
     <video src="v/ink-globe.mp4" poster="v/ink-globe.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/900;object-fit:contain"></video>
     <div class="b">
       <h2>墨線の地球</h2>
@@ -627,7 +634,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="67">
     <video src="v/ink-network.mp4" poster="v/ink-network.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/900;object-fit:contain"></video>
     <div class="b">
       <h2>墨線の網</h2>
@@ -636,7 +643,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="68">
     <video src="v/ink-wave.mp4" poster="v/ink-wave.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/900;object-fit:contain"></video>
     <div class="b">
       <h2>墨線の波形</h2>
@@ -645,7 +652,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="69">
     <video src="v/jelly-whale.mp4" poster="v/jelly-whale.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>ゼリーのクジラ</h2>
@@ -654,7 +661,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="70">
     <video src="v/kintsugi.mp4" poster="v/kintsugi.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/540;object-fit:contain"></video>
     <div class="b">
       <h2>金継ぎの茶碗</h2>
@@ -663,7 +670,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="71">
     <video src="v/lagoon-theme.mp4" poster="v/lagoon-theme.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/406;object-fit:contain"></video>
     <div class="b">
       <h2>ラグーンのテーマ</h2>
@@ -672,7 +679,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="72">
     <video src="v/laser-sight.mp4" poster="v/laser-sight.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/428;object-fit:contain"></video>
     <div class="b">
       <h2>十字のレーザーと鉱石</h2>
@@ -681,7 +688,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="73">
     <video src="v/layer-glow-bg.mp4" poster="v/layer-glow-bg.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/406;object-fit:contain"></video>
     <div class="b">
       <h2>背景の3層</h2>
@@ -690,7 +697,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="74">
     <video src="v/light-debris.mp4" poster="v/light-debris.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/376;object-fit:contain"></video>
     <div class="b">
       <h2>光と10万の破片</h2>
@@ -699,7 +706,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="75">
     <video src="v/line-flag.mp4" poster="v/line-flag.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/720;object-fit:contain"></video>
     <div class="b">
       <h2>線の白旗</h2>
@@ -708,7 +715,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="76">
     <video src="v/line-morph.mp4" poster="v/line-morph.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>移る二本の線</h2>
@@ -717,7 +724,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="77">
     <video src="v/liquid-cancel.mp4" poster="v/liquid-cancel.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>時刻を読む札と液体の取り消し</h2>
@@ -726,7 +733,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="78">
     <video src="v/melt-apple.mp4" poster="v/melt-apple.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/720;object-fit:contain"></video>
     <div class="b">
       <h2>溶ける林檎</h2>
@@ -735,7 +742,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="79">
     <video src="v/mini-cards.mp4" poster="v/mini-cards.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>白と青と黒の小さなカード6枚</h2>
@@ -744,7 +751,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="80">
     <video src="v/orders-globe.mp4" poster="v/orders-globe.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>点の地球儀の注文カード</h2>
@@ -753,7 +760,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="81">
     <video src="v/panel-ring.mp4" poster="v/panel-ring.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>十枚の輪</h2>
@@ -762,7 +769,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="82">
     <video src="v/paper-widgets.mp4" poster="v/paper-widgets.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>紙のウィジェット6枚</h2>
@@ -771,7 +778,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="83">
     <video src="v/photoelastic.mp4" poster="v/photoelastic.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/540;object-fit:contain"></video>
     <div class="b">
       <h2>光弾性の歯車</h2>
@@ -780,7 +787,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="84">
     <video src="v/pipe-terrain.mp4" poster="v/pipe-terrain.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>盛ると流れる地形</h2>
@@ -789,7 +796,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="85">
     <video src="v/pixel-switch.mp4" poster="v/pixel-switch.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>ピクセルの水槽の昼／夜スイッチ</h2>
@@ -798,7 +805,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="86">
     <video src="v/press-toy.mp4" poster="v/press-toy.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>昼夜が入れ替わるトグル</h2>
@@ -807,7 +814,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="87">
     <video src="v/prism-gem.mp4" poster="v/prism-gem.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>虹にほどける宝石</h2>
@@ -816,7 +823,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="88">
     <video src="v/quantum-orb.mp4" poster="v/quantum-orb.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/506;object-fit:contain"></video>
     <div class="b">
       <h2>ガラス玉の花と静かな4枚の画面</h2>
@@ -825,7 +832,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="89">
     <video src="v/rain-puddle.mp4" poster="v/rain-puddle.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/540;object-fit:contain"></video>
     <div class="b">
       <h2>雨の水たまり</h2>
@@ -834,7 +841,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="90">
     <video src="v/ramen-oil.mp4" poster="v/ramen-oil.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>あぶら寄せ</h2>
@@ -843,7 +850,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="91">
     <video src="v/receipt-scan.mp4" poster="v/receipt-scan.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>レシートを読み取る虹の光</h2>
@@ -852,7 +859,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="92">
     <video src="v/rewrite-tree.mp4" poster="v/rewrite-tree.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>書き換えの木</h2>
@@ -861,7 +868,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="93">
     <video src="v/rgb-glitch.mp4" poster="v/rgb-glitch.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>壊れる球</h2>
@@ -870,7 +877,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="94">
     <video src="v/ring-globe.mp4" poster="v/ring-globe.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/720;object-fit:contain"></video>
     <div class="b">
       <h2>輪の球</h2>
@@ -879,7 +886,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="95">
     <video src="v/score-gauge.mp4" poster="v/score-gauge.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>半円の目盛りのスコアゲージ</h2>
@@ -888,7 +895,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="96">
     <video src="v/sdf-sculpt.mp4" poster="v/sdf-sculpt.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>距離の彫刻</h2>
@@ -897,7 +904,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="97">
     <video src="v/sent-warp.mp4" poster="v/sent-warp.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:640/820;object-fit:contain"></video>
     <div class="b">
       <h2>虹色の膜で「送った」</h2>
@@ -906,7 +913,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="98">
     <video src="v/shard-mend.mp4" poster="v/shard-mend.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>割れて戻る板</h2>
@@ -915,7 +922,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="99">
     <video src="v/shelf-pick.mp4" poster="v/shelf-pick.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:430/900;object-fit:contain"></video>
     <div class="b">
       <h2>映画の棚から1本選ぶ</h2>
@@ -924,7 +931,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="100">
     <video src="v/slime-mold.mp4" poster="v/slime-mold.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>粘菌の網</h2>
@@ -933,7 +940,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="101">
     <video src="v/spectral-trail.mp4" poster="v/spectral-trail.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/406;object-fit:contain"></video>
     <div class="b">
       <h2>分光する残像</h2>
@@ -942,7 +949,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="102">
     <video src="v/split-quantize.mp4" poster="v/split-quantize.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:540/960;object-fit:contain"></video>
     <div class="b">
       <h2>線の右で升になる（サメは骨に）</h2>
@@ -951,7 +958,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="103">
     <video src="v/spring-dots.mp4" poster="v/spring-dots.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>ばねの粒</h2>
@@ -960,7 +967,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="104">
     <video src="v/star-dogfight.mp4" poster="v/star-dogfight.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>星の間のドッグファイト</h2>
@@ -969,7 +976,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="105">
     <video src="v/star-ring.mp4" poster="v/star-ring.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/720;object-fit:contain"></video>
     <div class="b">
       <h2>星のタイルの輪</h2>
@@ -978,7 +985,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="106">
     <video src="v/star-ticket.mp4" poster="v/star-ticket.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/406;object-fit:contain"></video>
     <div class="b">
       <h2>虹色に滲む券</h2>
@@ -987,7 +994,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="107">
     <video src="v/steel-bloom.mp4" poster="v/steel-bloom.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/516;object-fit:contain"></video>
     <div class="b">
       <h2>鋼の花</h2>
@@ -996,7 +1003,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="108">
     <video src="v/stipple-morph.mp4" poster="v/stipple-morph.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>点描で移る形</h2>
@@ -1005,7 +1012,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="109">
     <video src="v/symbol-blob.mp4" poster="v/symbol-blob.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/720;object-fit:contain"></video>
     <div class="b">
       <h2>記号の塊</h2>
@@ -1014,7 +1021,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="110">
     <video src="v/tar-button.mp4" poster="v/tar-button.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/542;object-fit:contain"></video>
     <div class="b">
       <h2>タールの糸が伸びるボタン</h2>
@@ -1023,7 +1030,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="111">
     <video src="v/thinking-dots.mp4" poster="v/thinking-dots.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:540/676;object-fit:contain"></video>
     <div class="b">
       <h2>点の窓の「考え中」8種</h2>
@@ -1032,7 +1039,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="112">
     <video src="v/ticket-roll.mp4" poster="v/ticket-roll.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/960;object-fit:contain"></video>
     <div class="b">
       <h2>ちぎれるロール紙</h2>
@@ -1041,7 +1048,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="113">
     <video src="v/turing-rings.mp4" poster="v/turing-rings.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>育つ輪</h2>
@@ -1050,7 +1057,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="114">
     <video src="v/window-frost.mp4" poster="v/window-frost.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/450;object-fit:contain"></video>
     <div class="b">
       <h2>窓の霜</h2>
@@ -1059,7 +1066,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article>
+  <article data-n="115">
     <video src="v/plate-torus.mp4" poster="v/plate-torus.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:600/600;object-fit:contain"></video>
     <div class="b">
       <h2>黒い板のドーナツ</h2>
@@ -1070,5 +1077,26 @@
   </article>
 </main>
 <footer>動画は 10秒前後・音なし。各投稿の権利はそれぞれの作者にあります。</footer>
+<script>
+// お気に入り＝番号を並べる（takuto が選んだ物）。オリジナル＝再現ではない自作は article に data-own を付ける
+const FAV = [];
+const arts = [...document.querySelectorAll('main article')];
+const empty = Object.assign(document.createElement('p'), { className: 'empty' });
+document.querySelector('main').append(empty);
+function show() {
+  const tab = (location.hash || '#all').slice(1);
+  let n = 0;
+  for (const a of arts) {
+    const on = tab === 'fav' ? FAV.includes(+a.dataset.n) : tab === 'own' ? a.hasAttribute('data-own') : true;
+    a.hidden = !on; if (on) n++;
+  }
+  empty.hidden = n > 0;
+  empty.textContent = tab === 'fav' ? 'まだ選んでいません。' : 'まだありません。';
+  for (const l of document.querySelectorAll('#tabs a')) { if (l.hash === '#' + tab) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); }
+  const c = { all: arts.length, fav: arts.filter(a => FAV.includes(+a.dataset.n)).length, own: arts.filter(a => a.hasAttribute('data-own')).length };
+  for (const l of document.querySelectorAll('#tabs a')) l.textContent = { all: 'すべて', fav: 'お気に入り', own: 'オリジナル' }[l.hash.slice(1)] + '（' + c[l.hash.slice(1)] + '）';
+}
+addEventListener('hashchange', show); show();
+</script>
 </body>
 </html>
