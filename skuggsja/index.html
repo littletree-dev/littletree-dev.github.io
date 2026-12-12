@@ -26,9 +26,12 @@
   .src a { color: var(--accent); }
   .lic { font-size: 12px; color: var(--sub); border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
   footer { color: var(--sub); font-size: 12px; padding-top: 8px; padding-bottom: 40px; }
-  nav#tabs { max-width: 1040px; margin: 18px auto 0; padding: 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
-  nav#tabs a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 13.5px; background: var(--card); }
-  nav#tabs a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  body { padding-bottom: 96px; }
+  nav#tabs { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 10; display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: color-mix(in srgb, var(--card) 82%, transparent); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0,0,0,.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  nav#tabs a { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 76px; padding: 8px 14px 6px; border-radius: 999px; color: var(--sub); text-decoration: none; font-size: 11px; line-height: 1.2; white-space: nowrap; }
+  nav#tabs a svg { width: 24px; height: 24px; }
+  nav#tabs a[aria-current="page"] { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); }
+  nav#tabs a[aria-current="page"] svg { stroke-width: 2.4; }
   article { position: relative; }
   article::before { content: attr(data-n); position: absolute; top: 8px; left: 8px; z-index: 1; min-width: 28px; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.62); color: #fff; font: 600 13px/1.5 system-ui, sans-serif; text-align: center; }
   .empty { grid-column: 1 / -1; color: var(--sub); padding: 24px 0; }
@@ -39,7 +42,7 @@
   <h1>skuggsjá</h1>
   <p>見かけた UI を、勉強のために再現した物の動画です（ソースは置いていません）。すべて非公式の再現で、元の作者・会社とは関係ありません。skuggsjá は古ノルド語の「鏡」。</p>
 </header>
-<nav id="tabs"><a href="#all">すべて</a><a href="#fav">お気に入り</a><a href="#own">オリジナル</a></nav>
+<nav id="tabs" aria-label="表示の切り替え"><a href="#all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span class="lbl">すべて</span></a><a href="#fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="lbl">お気に入り</span></a><a href="#own"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16l-1 4z"/><path d="M13.5 7.5l3 3"/></svg><span class="lbl">オリジナル</span></a></nav>
 <main>
   <article data-n="1">
     <video src="v/sharks.mp4" poster="v/sharks.jpg" muted loop playsinline autoplay preload="metadata"></video>
@@ -94,7 +97,7 @@
       <p class="lic">非公式の再現です。元のサイトのコード・音楽は使っていません。</p>
     </div>
   </article>
-  <article data-n="7">
+  <article data-n="7" data-own>
     <img src="v/ajisai-halftone.jpg" alt="額紫陽花を同心円の網点で描いた画像" loading="lazy">
     <div class="b">
       <h2>額紫陽花の網点（同心円）</h2>
@@ -733,7 +736,7 @@
       <p class="lic">非公式の再現です。元のコードは使っていません。</p>
     </div>
   </article>
-  <article data-n="78">
+  <article data-n="78" data-own>
     <video src="v/melt-apple.mp4" poster="v/melt-apple.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:720/720;object-fit:contain"></video>
     <div class="b">
       <h2>溶ける林檎</h2>
@@ -1094,9 +1097,9 @@ function show() {
   empty.textContent = tab === 'fav' ? 'まだ選んでいません。' : 'まだありません。';
   for (const l of document.querySelectorAll('#tabs a')) { if (l.hash === '#' + tab) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); }
   const c = { all: arts.length, fav: arts.filter(a => FAV.includes(+a.dataset.n)).length, own: arts.filter(a => a.hasAttribute('data-own')).length };
-  for (const l of document.querySelectorAll('#tabs a')) l.textContent = { all: 'すべて', fav: 'お気に入り', own: 'オリジナル' }[l.hash.slice(1)] + '（' + c[l.hash.slice(1)] + '）';
+  for (const l of document.querySelectorAll('#tabs a')) l.querySelector('.lbl').textContent = { all: 'すべて', fav: 'お気に入り', own: 'オリジナル' }[l.hash.slice(1)] + ' ' + c[l.hash.slice(1)];
 }
-addEventListener('hashchange', show); show();
+addEventListener('hashchange', () => { show(); scrollTo({ top: 0 }); }); show();
 </script>
 </body>
 </html>
